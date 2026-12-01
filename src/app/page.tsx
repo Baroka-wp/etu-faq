@@ -161,13 +161,13 @@ export default function HomePage() {
                   <User className="w-4 h-4" />
                   Inscription nouveau membre
                 </Link>
-                <Link
+                <a
                   href="/videotheque"
                   className="inline-flex items-center gap-2 bg-white border border-stone-300 text-stone-800 px-6 py-3 rounded-xl text-sm font-serif font-semibold hover:bg-stone-100 transition-all"
                 >
                   <Play className="w-4 h-4 text-[#831843]" />
                   Accéder à la vidéothèque
-                </Link>
+                </a>
               </div>
             </div>
           </div>

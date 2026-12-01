@@ -26,7 +26,7 @@ export default async function Videotheque({ searchParams }: {
   }
   const jours = joursAccesRestants(dossier.codeExpireLe!)
   const cours = await db.coursVideo.findMany({ orderBy: [{ date: 'asc' }, { id: 'asc' }] })
-  if (!cours.length) return <main className="p-8"><Link href="/">← Accueil</Link><h1 className="my-4 text-3xl">Étude de la Kabbale</h1><p>Aucun cours publié.</p></main>
+  if (!cours.length) return <main className="p-8"><a href="/">← Accueil</a><h1 className="my-4 text-3xl">Étude de la Kabbale</h1><p>Aucun cours publié.</p></main>
   const active = cours.find((item) => item.id === seance) ?? cours[0]
   const ressources = await db.book.findMany({
     where: { publie: true, coursVideo: { some: { id: active.id } } },
@@ -40,7 +40,7 @@ export default async function Videotheque({ searchParams }: {
     <main className="min-h-screen bg-stone-50 text-stone-900">
       <header className="sticky top-0 z-30 bg-[#831843] text-white shadow-sm">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-5 sm:px-10">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-pink-100 hover:underline"><ArrowLeft size={16} /> ETU Bénin</Link>
+          <a href="/" className="inline-flex items-center gap-2 text-sm text-pink-100 hover:underline"><ArrowLeft size={16} /> ETU Bénin</a>
           <div className="text-right"><h1 className="font-serif text-xl sm:text-3xl">Étude de la Kabbale</h1>
           <p className="text-xs text-pink-100 sm:text-sm">Formation préenregistrée · {jours} jour{jours > 1 ? 's' : ''} restant{jours > 1 ? 's' : ''} · <a href={demandeCode(true)} className="underline">Renouveler</a></p></div>
         </div>
@@ -68,15 +68,15 @@ export default async function Videotheque({ searchParams }: {
           {ressources.length > 0 && <section className="mt-6 rounded-xl border border-stone-200 bg-white p-5">
             <h3 className="font-serif text-xl">Ressources du cours</h3>
             <ul className="mt-2 divide-y">{ressources.map(r => <li key={r.slug} className="flex flex-wrap items-center gap-3 py-3">
-              <Link className="min-w-40 flex-1 text-[#831843] hover:underline" href={'/bibliotheque/' + r.slug}>
+              <a className="min-w-40 flex-1 text-[#831843] hover:underline" href={'/bibliotheque/' + r.slug}>
                 {r.title}{r.acces === 'restreint' && ' · Accès réservé'}
-              </Link>
+              </a>
               <span className="text-sm">{r.isFree ? 'Gratuit' : r.price ? r.price.toLocaleString('fr-FR') + ' FCFA' : 'Payant'}</span>
               {!r.isFree && (peutVoirRessource(lecteur, r)
                 ? <AchatRessource titre={r.title} prix={r.price} />
-                : <Link href={'/bibliotheque/' + r.slug}
+                : <a href={'/bibliotheque/' + r.slug}
                 className="rounded-lg bg-[#831843] px-4 py-2 text-sm font-medium text-white hover:bg-[#691336]"
-                aria-label={'Acheter ' + r.title}>L’acheter</Link>)}
+                aria-label={'Acheter ' + r.title}>L’acheter</a>)}
             </li>)}</ul>
           </section>}
         </div>

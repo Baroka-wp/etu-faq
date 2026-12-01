@@ -108,7 +108,7 @@ export default function InscriptionPage() {
                                 <li><strong className="font-semibold">En ligne</strong> chaque vendredi à 21 h.</li>
                                 <li><strong className="font-semibold">En présentiel</strong> le deuxième vendredi de chaque mois.</li>
                             </ul>
-                            <p>Les cours de Kabbale sont disponibles en <Link href="/videotheque" className="underline underline-offset-4">vidéothèque</Link> avec votre code personnel.</p>
+                            <p>Les cours de Kabbale sont disponibles en <a href="/videotheque" className="underline underline-offset-4">vidéothèque</a> avec votre code personnel.</p>
                         </section>
                         <section className="space-y-2">
                             <h2 className="font-sans text-xl font-medium sm:text-2xl">Votre engagement spirituel</h2>

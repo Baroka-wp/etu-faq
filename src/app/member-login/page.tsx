@@ -32,7 +32,12 @@ export default function MemberLoginPage() {
             })
 
             if (response.ok) {
-                router.replace(video ? '/videotheque' + (seance ? '?seance=' + encodeURIComponent(seance) : '') : '/profil')
+                if (video) {
+                    // Le lecteur Google Drive dépend de la CSP du document de la vidéothèque.
+                    window.location.replace('/videotheque' + (seance ? '?seance=' + encodeURIComponent(seance) : ''))
+                } else {
+                    router.replace('/profil')
+                }
             } else {
                 const data = await response.json()
                 setError(data.error || 'Mot de passe incorrect')
