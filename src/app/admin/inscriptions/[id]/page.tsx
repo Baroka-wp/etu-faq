@@ -36,6 +36,7 @@ export default function InscriptionProfilePage() {
     const router = useRouter()
     const [activeTab, setActiveTab] = useState('inscriptions')
     const [inscription, setInscription] = useState<InscriptionProfile | null>(null)
+    const [whatsappTemplate, setWhatsappTemplate] = useState<string | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [renouvelle, setRenouvelle] = useState(false)
@@ -82,6 +83,7 @@ export default function InscriptionProfilePage() {
             if (response.ok) {
                 const data = await response.json()
                 setInscription(data)
+                setWhatsappTemplate(data.whatsappTemplate ?? null)
             } else if (response.status === 404) {
                 setError('Inscription non trouvée')
             } else {
@@ -325,8 +327,10 @@ export default function InscriptionProfilePage() {
     }
 
     const sendCustomWhatsApp = (inscription: InscriptionProfile) => {
-        // Ouvrir WhatsApp avec un message personnalisé
-        const message = `Bonjour ${inscription.prenom} ${inscription.nom},\n\nNous vous remercions pour votre inscription à l'ETU-Bénin. Votre compte a été créé avec succès.\n\n📚 Votre cours est prêt ! Vous pouvez accéder à votre profil : /profil\n\nCordialement,\nL'équipe ETU-Bénin`
+        const nomComplet = `${inscription.nom} ${inscription.prenom}`.trim()
+        const message = whatsappTemplate
+            ? whatsappTemplate.replace(/\{nom_complet\}/g, () => nomComplet)
+            : `Bonjour ${inscription.prenom} ${inscription.nom},\n\nNous vous remercions pour votre inscription à l'ETU-Bénin. Votre compte a été créé avec succès.\n\n📚 Votre cours est prêt ! Vous pouvez accéder à votre profil : /profil\n\nCordialement,\nL'équipe ETU-Bénin`
 
         const encodedMessage = encodeURIComponent(message)
         const whatsappUrl = `https://wa.me/${inscription.telephone}?text=${encodedMessage}`
@@ -334,8 +338,8 @@ export default function InscriptionProfilePage() {
 
         addToast({
             type: 'success',
-            title: 'Message envoyé',
-            message: `Message WhatsApp personnalisé envoyé à ${inscription.prenom} ${inscription.nom}`
+            title: 'Message préparé',
+            message: `Le message WhatsApp est prêt à être envoyé à ${inscription.prenom} ${inscription.nom}`
         })
     }
 
@@ -465,7 +469,7 @@ export default function InscriptionProfilePage() {
                                 <button
                                     onClick={() => inscription && sendCustomWhatsApp(inscription)}
                                     className="inline-flex items-center px-3 py-2 border border-blue-300 rounded-lg shadow-sm text-sm font-medium text-blue-700 bg-white hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
-                                    title="Envoyer un message WhatsApp personnalisé"
+                                    title="Préparer le message WhatsApp"
                                 >
                                     <Send className="w-4 h-4 mr-2" />
                                     WhatsApp

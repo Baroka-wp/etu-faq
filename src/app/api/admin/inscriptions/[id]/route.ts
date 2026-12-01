@@ -33,7 +33,13 @@ export async function GET(
       )
     }
 
-    return NextResponse.json(await dossierAdmin(inscription), { status: 200 })
+    return NextResponse.json(
+      {
+        ...(await dossierAdmin(inscription)),
+        whatsappTemplate: process.env.INSCRIPTION_WHATSAPP_TEMPLATE?.trim() || null
+      },
+      { headers: { 'Cache-Control': 'private, no-store' } }
+    )
   } catch (error) {
     console.error('Erreur lors de la récupération de l\'inscription:', error)
     return NextResponse.json(
